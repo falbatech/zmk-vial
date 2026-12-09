@@ -23,6 +23,35 @@ USB data cable to the central (left) half. ZMK Studio keeps working alongside.
 
 Tested on nice!nano v2: Corne (Bluetooth split and wired TRRS split), Redox, plus a bare nice!nano.
 
+## Ready-to-flash firmware (no compiling)
+
+For FalbaTech keyboards with nice!nano v2 there are ready `.uf2` files in
+**[Releases](https://github.com/falbatech/zmk-vial/releases/latest)**, one zip per keyboard (both halves, solo
+variants, settings reset, manuals). Flash: double-tap RESET, a **NICENANO** drive appears, copy the file.
+
+| Keyboard | Zip in Releases | Notes |
+|---|---|---|
+| Redox FT | `falbatech-redox_ft-zmk-vial.zip` | split, solo left, solo right |
+| Sofle FT | `falbatech-sofle_ft-zmk-vial.zip` | with / without encoders (encoders: ZMK Studio) |
+| ErgoDash FT A / B | `falbatech-ergodash_ft-zmk-vial.zip` | A (68 keys) and B (70 keys), split and solo |
+| Atreus42 FT | `falbatech-atreus42_ft-zmk-vial.zip` | one piece |
+| Corne FT | `falbatech-corne_ft-zmk-vial.zip` | Bluetooth split, plus wired TRRS split (needs a second data wire, see the zip) |
+| Corne mini FT | `falbatech-corne_mini_ft-zmk-vial.zip` | |
+| Lets Split FT | `falbatech-lets_split_ft-zmk-vial.zip` | |
+| Minidox FT | `falbatech-minidox_ft-zmk-vial.zip` | |
+| Zyra FT | `falbatech-zyra_ft-zmk-vial.zip` | home row mods, mouse keys (shown as ZMK in Vial) |
+
+### Manuals (PDF, Polish and English)
+
+- Vial on ZMK, all keyboards: [FalbaTech ZMK Vial PL](docs/manuals/general/FalbaTech_ZMK_Vial_Instrukcja_PL.pdf), [FalbaTech ZMK Vial EN](docs/manuals/general/FalbaTech_ZMK_Vial_Manual_EN.pdf)
+- Redox FT: [RedoxFT Solo ZMK Studio PL](docs/manuals/redox_ft/RedoxFT_Solo_ZMK_Studio_Instrukcja_PL.pdf), [RedoxFT Solo ZMK Studio EN](docs/manuals/redox_ft/RedoxFT_Solo_ZMK_Studio_Manual_EN.pdf), [RedoxFT ZMK Studio PL](docs/manuals/redox_ft/RedoxFT_ZMK_Studio_Instrukcja_PL.pdf), [RedoxFT ZMK Studio EN](docs/manuals/redox_ft/RedoxFT_ZMK_Studio_Manual_EN.pdf)
+- Sofle FT: [SofleFT ZMK Studio PL](docs/manuals/sofle_ft/SofleFT_ZMK_Studio_Instrukcja_PL.pdf), [SofleFT ZMK Studio EN](docs/manuals/sofle_ft/SofleFT_ZMK_Studio_Manual_EN.pdf)
+- ErgoDash FT: [ErgoDashFT A ZMK Studio PL](docs/manuals/ergodash_ft/ErgoDashFT_A_ZMK_Studio_Instrukcja_PL.pdf), [ErgoDashFT A ZMK Studio EN](docs/manuals/ergodash_ft/ErgoDashFT_A_ZMK_Studio_Manual_EN.pdf), [ErgoDashFT B ZMK Studio PL](docs/manuals/ergodash_ft/ErgoDashFT_B_ZMK_Studio_Instrukcja_PL.pdf), [ErgoDashFT B ZMK Studio EN](docs/manuals/ergodash_ft/ErgoDashFT_B_ZMK_Studio_Manual_EN.pdf), [ErgoDashFT Solo ZMK Studio PL](docs/manuals/ergodash_ft/ErgoDashFT_Solo_ZMK_Studio_Instrukcja_PL.pdf), [ErgoDashFT Solo ZMK Studio EN](docs/manuals/ergodash_ft/ErgoDashFT_Solo_ZMK_Studio_Manual_EN.pdf)
+- Atreus42 FT: [Atreus42FT ZMK Studio PL](docs/manuals/atreus42_ft/Atreus42FT_ZMK_Studio_Instrukcja_PL.pdf), [Atreus42FT ZMK Studio EN](docs/manuals/atreus42_ft/Atreus42FT_ZMK_Studio_Manual_EN.pdf)
+
+The keyboard manuals describe the layers and Bluetooth keys of the ZMK version; with this firmware you can also
+edit everything in Vial.
+
 ## How it works
 
 - A second USB HID interface (raw HID, usage page 0xFF60, 32-byte reports) like QMK's, and the Vial USB serial
