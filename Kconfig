@@ -1,0 +1,49 @@
+config FT_VIAL
+    bool "FalbaTech: Vial protocol over USB raw HID"
+    depends on ZMK_USB && ZMK_KEYMAP_SETTINGS_STORAGE
+    help
+      Lets the Vial app (vial.rocks / get.vial.today) read and edit the ZMK keymap
+      over a second USB HID interface, like a QMK + Vial keyboard.
+
+config FT_VIAL_KEYBOARD
+    string "Keyboard data folder in the ft_vial module (keyboards/<name>)"
+    depends on FT_VIAL
+
+config FT_VIAL_SAVE_DELAY_MS
+    int "Save keymap changes this long after the last change"
+    default 1000
+    depends on FT_VIAL
+
+config FT_VIAL_MACRO_COUNT
+    int "Vial macros"
+    default 16
+    depends on FT_VIAL
+
+config FT_VIAL_MACRO_BUFFER
+    int "Vial macro buffer size (bytes)"
+    default 1024
+    depends on FT_VIAL
+
+config FT_VIAL_TAP_DANCE_COUNT
+    int "Vial tap dance entries"
+    default 8
+    depends on FT_VIAL
+
+config FT_VIAL_COMBO_COUNT
+    int "Vial combo entries"
+    default 8
+    depends on FT_VIAL
+
+config FT_VIAL_COMBO_TERM_MS
+    int "Combo keys must be pressed within this time"
+    default 50
+    depends on FT_VIAL
+
+config FT_VIAL_TAPPING_TERM_MS
+    int "Default tap dance tapping term"
+    default 200
+    depends on FT_VIAL
+
+config FT_VIAL_INSECURE
+    bool "No Vial unlock needed (test builds only)"
+    depends on FT_VIAL
