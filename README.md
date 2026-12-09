@@ -41,16 +41,25 @@ variants, settings reset, manuals). Flash: double-tap RESET, a **NICENANO** driv
 | Minidox FT | `falbatech-minidox_ft-zmk-vial.zip` | |
 | Zyra FT | `falbatech-zyra_ft-zmk-vial.zip` | home row mods, mouse keys (shown as ZMK in Vial) |
 
-### Manuals (PDF, Polish and English)
+### Manuals (PDF, English and Polish)
 
-- Vial on ZMK, all keyboards: [FalbaTech ZMK Vial PL](docs/manuals/general/FalbaTech_ZMK_Vial_Instrukcja_PL.pdf), [FalbaTech ZMK Vial EN](docs/manuals/general/FalbaTech_ZMK_Vial_Manual_EN.pdf)
-- Redox FT: [RedoxFT Solo ZMK Studio PL](docs/manuals/redox_ft/RedoxFT_Solo_ZMK_Studio_Instrukcja_PL.pdf), [RedoxFT Solo ZMK Studio EN](docs/manuals/redox_ft/RedoxFT_Solo_ZMK_Studio_Manual_EN.pdf), [RedoxFT ZMK Studio PL](docs/manuals/redox_ft/RedoxFT_ZMK_Studio_Instrukcja_PL.pdf), [RedoxFT ZMK Studio EN](docs/manuals/redox_ft/RedoxFT_ZMK_Studio_Manual_EN.pdf)
-- Sofle FT: [SofleFT ZMK Studio PL](docs/manuals/sofle_ft/SofleFT_ZMK_Studio_Instrukcja_PL.pdf), [SofleFT ZMK Studio EN](docs/manuals/sofle_ft/SofleFT_ZMK_Studio_Manual_EN.pdf)
-- ErgoDash FT: [ErgoDashFT A ZMK Studio PL](docs/manuals/ergodash_ft/ErgoDashFT_A_ZMK_Studio_Instrukcja_PL.pdf), [ErgoDashFT A ZMK Studio EN](docs/manuals/ergodash_ft/ErgoDashFT_A_ZMK_Studio_Manual_EN.pdf), [ErgoDashFT B ZMK Studio PL](docs/manuals/ergodash_ft/ErgoDashFT_B_ZMK_Studio_Instrukcja_PL.pdf), [ErgoDashFT B ZMK Studio EN](docs/manuals/ergodash_ft/ErgoDashFT_B_ZMK_Studio_Manual_EN.pdf), [ErgoDashFT Solo ZMK Studio PL](docs/manuals/ergodash_ft/ErgoDashFT_Solo_ZMK_Studio_Instrukcja_PL.pdf), [ErgoDashFT Solo ZMK Studio EN](docs/manuals/ergodash_ft/ErgoDashFT_Solo_ZMK_Studio_Manual_EN.pdf)
-- Atreus42 FT: [Atreus42FT ZMK Studio PL](docs/manuals/atreus42_ft/Atreus42FT_ZMK_Studio_Instrukcja_PL.pdf), [Atreus42FT ZMK Studio EN](docs/manuals/atreus42_ft/Atreus42FT_ZMK_Studio_Manual_EN.pdf)
+Each manual shows **every layer of the factory layout** as a diagram, how to reach each layer, and how to use Vial (macros, tap dance, combos), Bluetooth and flashing.
 
-The keyboard manuals describe the layers and Bluetooth keys of the ZMK version; with this firmware you can also
-edit everything in Vial.
+| Keyboard | English | Polski |
+|---|---|---|
+| Redox FT | [Manual](docs/manuals/RedoxFT_ZMK_Vial_Manual_EN.pdf) | [Instrukcja](docs/manuals/RedoxFT_ZMK_Vial_Instrukcja_PL.pdf) |
+| Redox FT solo (left / right) | [Manual](docs/manuals/RedoxFT_Solo_ZMK_Vial_Manual_EN.pdf) | [Instrukcja](docs/manuals/RedoxFT_Solo_ZMK_Vial_Instrukcja_PL.pdf) |
+| Sofle FT | [Manual](docs/manuals/SofleFT_ZMK_Vial_Manual_EN.pdf) | [Instrukcja](docs/manuals/SofleFT_ZMK_Vial_Instrukcja_PL.pdf) |
+| ErgoDash FT A | [Manual](docs/manuals/ErgoDashFT_A_ZMK_Vial_Manual_EN.pdf) | [Instrukcja](docs/manuals/ErgoDashFT_A_ZMK_Vial_Instrukcja_PL.pdf) |
+| ErgoDash FT B | [Manual](docs/manuals/ErgoDashFT_B_ZMK_Vial_Manual_EN.pdf) | [Instrukcja](docs/manuals/ErgoDashFT_B_ZMK_Vial_Instrukcja_PL.pdf) |
+| ErgoDash FT A solo | [Manual](docs/manuals/ErgoDashFT_A_Solo_ZMK_Vial_Manual_EN.pdf) | [Instrukcja](docs/manuals/ErgoDashFT_A_Solo_ZMK_Vial_Instrukcja_PL.pdf) |
+| ErgoDash FT B solo | [Manual](docs/manuals/ErgoDashFT_B_Solo_ZMK_Vial_Manual_EN.pdf) | [Instrukcja](docs/manuals/ErgoDashFT_B_Solo_ZMK_Vial_Instrukcja_PL.pdf) |
+| Atreus42 FT | [Manual](docs/manuals/Atreus42FT_ZMK_Vial_Manual_EN.pdf) | [Instrukcja](docs/manuals/Atreus42FT_ZMK_Vial_Instrukcja_PL.pdf) |
+| Corne FT | [Manual](docs/manuals/CorneFT_ZMK_Vial_Manual_EN.pdf) | [Instrukcja](docs/manuals/CorneFT_ZMK_Vial_Instrukcja_PL.pdf) |
+| Corne mini FT | [Manual](docs/manuals/CorneMiniFT_ZMK_Vial_Manual_EN.pdf) | [Instrukcja](docs/manuals/CorneMiniFT_ZMK_Vial_Instrukcja_PL.pdf) |
+| Lets Split FT | [Manual](docs/manuals/LetsSplitFT_ZMK_Vial_Manual_EN.pdf) | [Instrukcja](docs/manuals/LetsSplitFT_ZMK_Vial_Instrukcja_PL.pdf) |
+| Minidox FT | [Manual](docs/manuals/MinidoxFT_ZMK_Vial_Manual_EN.pdf) | [Instrukcja](docs/manuals/MinidoxFT_ZMK_Vial_Instrukcja_PL.pdf) |
+| Zyra FT | [Manual](docs/manuals/ZyraFT_ZMK_Vial_Manual_EN.pdf) | [Instrukcja](docs/manuals/ZyraFT_ZMK_Vial_Instrukcja_PL.pdf) |
 
 ## How it works
 
