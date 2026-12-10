@@ -35,6 +35,7 @@ variants, settings reset, manuals). Flash: double-tap RESET, a **NICENANO** driv
 | Sofle FT | `falbatech-sofle_ft-zmk-vial.zip` | with / without encoders (encoders: ZMK Studio) |
 | ErgoDash FT A / B | `falbatech-ergodash_ft-zmk-vial.zip` | A (68 keys) and B (70 keys), split and solo |
 | Atreus42 FT | `falbatech-atreus42_ft-zmk-vial.zip` | one piece |
+| Atreus62 FT | `falbatech-atreus62_ft-zmk-vial.zip` | one piece |
 | Corne FT | `falbatech-corne_ft-zmk-vial.zip` | Bluetooth split, plus wired TRRS split (needs a second data wire, see the zip) |
 | Corne mini FT | `falbatech-corne_mini_ft-zmk-vial.zip` | |
 | Lets Split FT | `falbatech-lets_split_ft-zmk-vial.zip` | |
@@ -55,6 +56,7 @@ Each manual shows **every layer of the factory layout** as a diagram, how to rea
 | ErgoDash FT A solo | [Manual](docs/manuals/ErgoDashFT_A_Solo_ZMK_Vial_Manual_EN.pdf) | [Instrukcja](docs/manuals/ErgoDashFT_A_Solo_ZMK_Vial_Instrukcja_PL.pdf) |
 | ErgoDash FT B solo | [Manual](docs/manuals/ErgoDashFT_B_Solo_ZMK_Vial_Manual_EN.pdf) | [Instrukcja](docs/manuals/ErgoDashFT_B_Solo_ZMK_Vial_Instrukcja_PL.pdf) |
 | Atreus42 FT | [Manual](docs/manuals/Atreus42FT_ZMK_Vial_Manual_EN.pdf) | [Instrukcja](docs/manuals/Atreus42FT_ZMK_Vial_Instrukcja_PL.pdf) |
+| Atreus62 FT | [Manual](docs/manuals/Atreus62FT_ZMK_Vial_Manual_EN.pdf) | [Instrukcja](docs/manuals/Atreus62FT_ZMK_Vial_Instrukcja_PL.pdf) |
 | Corne FT | [Manual](docs/manuals/CorneFT_ZMK_Vial_Manual_EN.pdf) | [Instrukcja](docs/manuals/CorneFT_ZMK_Vial_Instrukcja_PL.pdf) |
 | Corne mini FT | [Manual](docs/manuals/CorneMiniFT_ZMK_Vial_Manual_EN.pdf) | [Instrukcja](docs/manuals/CorneMiniFT_ZMK_Vial_Instrukcja_PL.pdf) |
 | Lets Split FT | [Manual](docs/manuals/LetsSplitFT_ZMK_Vial_Manual_EN.pdf) | [Instrukcja](docs/manuals/LetsSplitFT_ZMK_Vial_Instrukcja_PL.pdf) |
@@ -157,7 +159,7 @@ Build as usual. In Vial: **Start Vial**, pick the keyboard.
 - Wired split over TRRS works with ZMK's wired split transport, which needs **two** data wires (full-duplex UART).
 
 The `keyboards/` folder holds the data for FalbaTech keyboards (Redox FT, Sofle FT, ErgoDash FT, Atreus42 FT,
-Corne FT, Corne mini FT, Lets Split FT, Minidox FT, Zyra FT) as examples.
+Atreus62 FT, Corne FT, Corne mini FT, Lets Split FT, Minidox FT, Zyra FT) as examples.
 
 ## Support
 
