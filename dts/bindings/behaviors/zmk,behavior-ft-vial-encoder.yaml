@@ -1,0 +1,12 @@
+description: |
+  FalbaTech ft_vial - encoder (keymap sensor) editable in the Vial app.
+  The two cells are the default QMK keycodes: clockwise, counter-clockwise (0x0001 = transparent).
+compatible: "zmk,behavior-ft-vial-encoder"
+properties:
+  "#sensor-binding-cells":
+    type: int
+    required: true
+    const: 2
+sensor-binding-cells:
+  - param1
+  - param2

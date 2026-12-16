@@ -26,6 +26,11 @@ int ftv_tap_dance_set(uint8_t idx, const uint8_t *in10);
 int ftv_combo_get(uint8_t idx, uint8_t *out10);
 int ftv_combo_set(uint8_t idx, const uint8_t *in10);
 
+/* Encoders (keymap sensors bound to &ftv_enc). layer = ZMK layer id. */
+uint16_t ftv_encoder_get(uint8_t layer, uint8_t idx, bool clockwise);
+bool ftv_encoder_set(uint8_t layer, uint8_t idx, bool clockwise, uint16_t kc);
+void ftv_encoder_reset(void);
+
 /* Called first for every position event (combos, tap dance interruption). Returns a ZMK_EV_* code. */
 int ftv_dynamic_position_event(const zmk_event_t *eh);
 

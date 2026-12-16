@@ -15,13 +15,13 @@ way as a QMK + Vial keyboard. No firmware rebuild for keymap changes.
 | Lighting | yes | RGB underglow (`qmk_rgblight`) or single-colour backlight (`qmk_backlight`) |
 | Matrix tester | yes | |
 | Bluetooth keys | yes | in Keymap → **User**: BT 1-5, BT CLR, BT CLR ALL, BT next / prev, USB, BLE, USB/BLE |
-| Encoders | not yet | set them in ZMK Studio |
+| Encoders | yes | both directions on every layer (needs the `&ftv_enc` sensor bindings, see Setup) |
 | Key overrides, QMK settings | no | |
 
 Everything is stored in the keyboard (Zephyr settings) and works over Bluetooth afterwards. Editing in Vial needs a
 USB data cable to the central (left) half. ZMK Studio keeps working alongside.
 
-Tested on nice!nano v2: Corne (Bluetooth split and wired TRRS split), Redox, plus a bare nice!nano.
+Tested on nice!nano v2: Corne (Bluetooth split and wired TRRS split), Redox, Sofle with encoders, plus a bare nice!nano.
 
 ## Ready-to-flash firmware (no compiling)
 
@@ -32,7 +32,7 @@ variants, settings reset, manuals). Flash: double-tap RESET, a **NICENANO** driv
 | Keyboard | Zip in Releases | Notes |
 |---|---|---|
 | Redox FT | `falbatech-redox_ft-zmk-vial.zip` | split, solo left, solo right |
-| Sofle FT | `falbatech-sofle_ft-zmk-vial.zip` | with / without encoders (encoders: ZMK Studio) |
+| Sofle FT | `falbatech-sofle_ft-zmk-vial.zip` | with / without encoders, encoders editable in Vial |
 | ErgoDash FT A / B | `falbatech-ergodash_ft-zmk-vial.zip` | A (68 keys) and B (70 keys), split and solo |
 | Atreus42 FT | `falbatech-atreus42_ft-zmk-vial.zip` | one piece |
 | Atreus62 FT | `falbatech-atreus62_ft-zmk-vial.zip` | one piece |
@@ -108,6 +108,7 @@ python3 scripts/generate_ft_vial_keyboard.py my_board path/to/vial.json path/to/
 
 - `LAYOUT`: the layout name in keyboard.json, or `-` for the first one.
 - lighting: `rgblight` (RGB underglow), `backlight` (single-colour backlight) or `none`.
+- encoders: add `encoders` after the lighting argument if your board has encoders bound to `&ftv_enc` (step 5).
 - If a `config.h` with `VIAL_KEYBOARD_UID` / `VIAL_UNLOCK_COMBO_*` sits next to vial.json, the same UID and unlock
   keys are used, so `.vil` files move between your QMK and ZMK versions.
 
@@ -138,6 +139,22 @@ Append to your `.keymap`:
 / { ft_vial_refs { refs = <&kp &mt &lt &mo &to &tog &sl &sk &trans &none &bt &out &bootloader &sys_reset
                            &caps_word &key_repeat &gresc &rgb_ug &ftv_mac &ftv_td>; }; };
 ```
+
+### 5. Encoders (optional)
+
+Use `&ftv_enc <clockwise> <counter-clockwise>` as the sensor binding of **every** encoder on **every** layer. The two
+numbers are the default QMK keycodes; `0x0001` is transparent.
+
+```dts
+/ { behaviors {
+  ftv_enc: ftv_enc { compatible = "zmk,behavior-ft-vial-encoder"; #sensor-binding-cells = <2>; };
+}; };
+
+/* in each layer, one entry per encoder: volume up / down, page up / down */
+sensor-bindings = <&ftv_enc 0x00A9 0x00AA &ftv_enc 0x004B 0x004E>;
+```
+
+On a split keyboard build both halves with this module (the config from step 3 still goes on the central half only).
 
 Build as usual. In Vial: **Start Vial**, pick the keyboard.
 

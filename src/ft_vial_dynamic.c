@@ -10,8 +10,10 @@
  * - tap dance: &ft_vial_tap_dance N (tap / hold / double tap / tap+hold, own tapping term),
  * - combos: matched by keycode like QMK (keys pressed within the combo term), events are
  *   captured and released the same way as ZMK's own combos,
+ * - encoders: &ftv_enc on the keymap sensors, one keycode per layer and direction,
  * - lighting: the VIA qmk_rgblight values mapped to ZMK RGB underglow.
  */
+#include <stdlib.h>
 #include <string.h>
 #include <zephyr/kernel.h>
 #include <zephyr/device.h>
@@ -23,6 +25,8 @@
 #include <zmk/behavior.h>
 #include <zmk/behavior_queue.h>
 #include <zmk/keymap.h>
+#include <zmk/sensors.h>
+#include <zmk/virtual_key_position.h>
 #include <zmk/events/position_state_changed.h>
 #if IS_ENABLED(CONFIG_ZMK_RGB_UNDERGLOW)
 #include <zmk/rgb_underglow.h>
@@ -59,6 +63,18 @@ static struct combo_entry combos[COMBO_COUNT];
 static uint8_t dirty; /* bit0 macros, bit1 tap dance, bit2 combos */
 static struct k_work_delayable store_work;
 
+/* Encoders are there only when every layer's sensor-bindings use &ftv_enc */
+#define FTV_HAS_ENCODERS (ZMK_KEYMAP_HAS_SENSORS && DT_HAS_COMPAT_STATUS_OKAY(zmk_behavior_ft_vial_encoder))
+#if FTV_HAS_ENCODERS
+#define ENC_PAIR(idx, node)                                                                        \
+    { DT_PHA_BY_IDX(node, sensor_bindings, idx, param2), DT_PHA_BY_IDX(node, sensor_bindings, idx, param1) }
+#define ENC_LAYER(node) {LISTIFY(DT_PROP_LEN(node, sensor_bindings), ENC_PAIR, (, ), node)}
+#define ENC_TABLE {DT_FOREACH_CHILD_SEP(DT_INST(0, zmk_keymap), ENC_LAYER, (, ))}
+/* [layer id][encoder][0 = counter-clockwise, 1 = clockwise], QMK keycodes */
+static const uint16_t enc_defaults[ZMK_KEYMAP_LAYERS_LEN][ZMK_KEYMAP_SENSORS_LEN][2] = ENC_TABLE;
+static uint16_t enc_map[ZMK_KEYMAP_LAYERS_LEN][ZMK_KEYMAP_SENSORS_LEN][2] = ENC_TABLE;
+#endif
+
 static void store_work_cb(struct k_work *w) {
     if (dirty & BIT(0)) {
         settings_save_one("ft_vial/m", macros, sizeof(macros));
@@ -69,6 +85,11 @@ static void store_work_cb(struct k_work *w) {
     if (dirty & BIT(2)) {
         settings_save_one("ft_vial/cb", combos, sizeof(combos));
     }
+#if FTV_HAS_ENCODERS
+    if (dirty & BIT(3)) {
+        settings_save_one("ft_vial/enc", enc_map, sizeof(enc_map));
+    }
+#endif
     dirty = 0;
 }
 
@@ -87,6 +108,15 @@ static int ftv_settings_set(const char *name, size_t len, settings_read_cb read_
     } else if (!strcmp(name, "cb")) {
         dst = combos, size = sizeof(combos);
     }
+#if FTV_HAS_ENCODERS
+    if (!strcmp(name, "enc")) {
+        if (len != sizeof(enc_map)) {
+            return 0; /* other number of layers or encoders: keep the defaults */
+        }
+        int n = read_cb(cb_arg, enc_map, sizeof(enc_map));
+        return n < 0 ? n : 0;
+    }
+#endif
     if (dst == NULL) {
         return -ENOENT;
     }
@@ -406,6 +436,97 @@ static const struct behavior_driver_api td_api = {
                             CONFIG_KERNEL_INIT_PRIORITY_DEFAULT, &td_api);
 DT_INST_FOREACH_STATUS_OKAY(FTV_TD_INST)
 #undef DT_DRV_COMPAT
+
+/* ---------------------------------------------------------------- encoders */
+
+#if FTV_HAS_ENCODERS
+#define ENC_TAP_MS 5
+
+uint16_t ftv_encoder_get(uint8_t layer, uint8_t idx, bool clockwise) {
+    return (layer < ZMK_KEYMAP_LAYERS_LEN && idx < ZMK_KEYMAP_SENSORS_LEN) ? enc_map[layer][idx][clockwise] : 0;
+}
+
+bool ftv_encoder_set(uint8_t layer, uint8_t idx, bool clockwise, uint16_t kc) {
+    struct zmk_behavior_binding b;
+    if (layer >= ZMK_KEYMAP_LAYERS_LEN || idx >= ZMK_KEYMAP_SENSORS_LEN || !ft_vial_qmk_to_binding(kc, &b)) {
+        return false;
+    }
+    enc_map[layer][idx][clockwise] = kc;
+    mark_dirty(BIT(3));
+    return true;
+}
+
+void ftv_encoder_reset(void) {
+    memcpy(enc_map, enc_defaults, sizeof(enc_map));
+    mark_dirty(BIT(3));
+}
+
+static int32_t enc_degrees[ZMK_KEYMAP_LAYERS_LEN][ZMK_KEYMAP_SENSORS_LEN]; /* rest of a step, 1/1000000 degree */
+static int enc_triggers[ZMK_KEYMAP_LAYERS_LEN][ZMK_KEYMAP_SENSORS_LEN];
+
+/* ZMK calls this for every layer on every turn, then enc_process for the same layer */
+static int enc_accept_data(struct zmk_behavior_binding *binding, struct zmk_behavior_binding_event event,
+                           const struct zmk_sensor_config *cfg, size_t size,
+                           const struct zmk_sensor_channel_data *data) {
+    int idx = ZMK_SENSOR_POSITION_FROM_VIRTUAL_KEY_POSITION(event.position);
+    if (size < 1 || idx < 0 || idx >= ZMK_KEYMAP_SENSORS_LEN || event.layer >= ZMK_KEYMAP_LAYERS_LEN) {
+        return -EINVAL;
+    }
+    const struct sensor_value v = data[0].value;
+    int triggers;
+    if (v.val1 == 0) { /* same special case as ZMK's sensor-rotate: ticks in val2 */
+        triggers = v.val2;
+    } else {
+        int32_t step = 360 / cfg->triggers_per_rotation * 1000000;
+        int64_t turned = (int64_t)enc_degrees[event.layer][idx] + (int64_t)v.val1 * 1000000 + v.val2;
+        triggers = turned / step;
+        enc_degrees[event.layer][idx] = turned % step;
+    }
+    enc_triggers[event.layer][idx] = triggers;
+    return 0;
+}
+
+static int enc_process(struct zmk_behavior_binding *binding, struct zmk_behavior_binding_event event,
+                       enum behavior_sensor_binding_process_mode mode) {
+    int idx = ZMK_SENSOR_POSITION_FROM_VIRTUAL_KEY_POSITION(event.position);
+    int triggers = enc_triggers[event.layer][idx];
+    enc_triggers[event.layer][idx] = 0;
+    if (mode != BEHAVIOR_SENSOR_BINDING_PROCESS_MODE_TRIGGER || triggers == 0) {
+        return ZMK_BEHAVIOR_TRANSPARENT;
+    }
+    uint16_t kc = enc_map[event.layer][idx][triggers > 0];
+    struct zmk_behavior_binding b;
+    if (kc == QK_TRNS) {
+        return ZMK_BEHAVIOR_TRANSPARENT;
+    }
+    if (kc == QK_NO || !ft_vial_qmk_to_binding(kc, &b)) {
+        return ZMK_BEHAVIOR_OPAQUE;
+    }
+#if IS_ENABLED(CONFIG_ZMK_SPLIT)
+    event.source = ZMK_POSITION_STATE_CHANGE_SOURCE_LOCAL;
+#endif
+    for (int i = 0; i < abs(triggers); i++) {
+        zmk_behavior_queue_add(&event, b, true, ENC_TAP_MS);
+        zmk_behavior_queue_add(&event, b, false, 0);
+    }
+    return ZMK_BEHAVIOR_OPAQUE;
+}
+
+#define DT_DRV_COMPAT zmk_behavior_ft_vial_encoder
+static const struct behavior_driver_api enc_api = {
+    .sensor_binding_accept_data = enc_accept_data,
+    .sensor_binding_process = enc_process,
+};
+#define FTV_ENC_INST(n)                                                                            \
+    BEHAVIOR_DT_INST_DEFINE(n, NULL, NULL, NULL, NULL, POST_KERNEL,                                \
+                            CONFIG_KERNEL_INIT_PRIORITY_DEFAULT, &enc_api);
+DT_INST_FOREACH_STATUS_OKAY(FTV_ENC_INST)
+#undef DT_DRV_COMPAT
+#else
+uint16_t ftv_encoder_get(uint8_t layer, uint8_t idx, bool clockwise) { return 0; }
+bool ftv_encoder_set(uint8_t layer, uint8_t idx, bool clockwise, uint16_t kc) { return false; }
+void ftv_encoder_reset(void) {}
+#endif
 
 /* ---------------------------------------------------------------- combos */
 

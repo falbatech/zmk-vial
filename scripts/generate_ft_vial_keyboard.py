@@ -2,7 +2,7 @@
 
 Generate the per-keyboard data header for the ft_vial ZMK module.
 
-usage: generate_ft_vial_keyboard.py <name> <vial.json> <keyboard.json> [layout] [lighting] [--out DIR]
+usage: generate_ft_vial_keyboard.py <name> <vial.json> <keyboard.json> [layout] [lighting] [encoders] [--out DIR]
 (lighting: rgblight = ZMK RGB underglow shown on Vial's Lighting tab, none = no tab)
 
 Writes <DIR>/<name>/ft_vial_keyboard.h (default DIR: this module's keyboards/; for your own board use
@@ -32,7 +32,7 @@ CUSTOM = [
 ]
 
 
-def main(name, vial_json, keyboard_json, layout=None, lighting='none', out_dir=None):
+def main(name, vial_json, keyboard_json, layout=None, lighting='none', encoders='none', out_dir=None):
     vial = json.loads(Path(vial_json).read_text())
     board = json.loads(Path(keyboard_json).read_text())
     layouts = board['layouts']
@@ -46,8 +46,9 @@ def main(name, vial_json, keyboard_json, layout=None, lighting='none', out_dir=N
         vial['lighting'] = 'qmk_rgblight'
     elif lighting == 'backlight':
         vial['lighting'] = 'qmk_backlight'
-    # encoders are not editable through ft_vial yet: turn them into decals so Vial does not ask for them
-    for row in vial['layouts']['keymap']:
+    # encoders = 'encoders': the keymap binds them to &ftv_enc, Vial edits them. Otherwise the ZMK build has no
+    # encoders: turn them into decals so Vial does not ask for them
+    for row in [] if encoders == 'encoders' else vial['layouts']['keymap']:
         if not isinstance(row, list):
             continue
         i = 0

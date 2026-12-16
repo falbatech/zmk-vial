@@ -62,6 +62,8 @@ enum {
     vial_get_keyboard_id = 0x00,
     vial_get_size = 0x01,
     vial_get_def = 0x02,
+    vial_get_encoder = 0x03,
+    vial_set_encoder = 0x04,
     vial_get_unlock_status = 0x05,
     vial_unlock_start = 0x06,
     vial_unlock_poll = 0x07,
@@ -189,6 +191,16 @@ static void handle_vial(uint8_t *msg) {
         memcpy(msg, &ftv_keyboard_definition[start], len);
         break;
     }
+    case vial_get_encoder: {
+        zmk_keymap_layer_id_t id = zmk_keymap_layer_index_to_id(msg[2]);
+        uint8_t idx = msg[3];
+        sys_put_be16(ftv_encoder_get(id, idx, false), &msg[0]);
+        sys_put_be16(ftv_encoder_get(id, idx, true), &msg[2]);
+        break;
+    }
+    case vial_set_encoder:
+        ftv_encoder_set(zmk_keymap_layer_index_to_id(msg[2]), msg[3], msg[4] != 0, sys_get_be16(&msg[5]));
+        break;
     case vial_get_unlock_status:
         memset(msg, 0xFF, EPSIZE);
         msg[0] = vial_unlocked;
@@ -329,6 +341,7 @@ static void handle(uint8_t *data) {
         break;
     case id_dynamic_keymap_reset:
         zmk_keymap_reset_settings();
+        ftv_encoder_reset();
         break;
     case id_dynamic_keymap_macro_get_count:
         d[0] = ftv_macro_count();
