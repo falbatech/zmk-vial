@@ -21,7 +21,7 @@ way as a QMK + Vial keyboard. No firmware rebuild for keymap changes.
 Everything is stored in the keyboard (Zephyr settings) and works over Bluetooth afterwards. Editing in Vial needs a
 USB data cable to the central (left) half. ZMK Studio keeps working alongside.
 
-Tested on nice!nano v2: Corne (Bluetooth split and wired TRRS split), Redox, Sofle with encoders, plus a bare nice!nano.
+Tested on nice!nano v2: Corne (Bluetooth split and wired TRRS split), Redox, Redox Classic, Sofle with encoders, plus a bare nice!nano.
 
 ## Ready-to-flash firmware (no compiling)
 
@@ -32,6 +32,7 @@ variants, settings reset, manuals). Flash: double-tap RESET, a **NICENANO** driv
 | Keyboard | Zip in Releases | Notes |
 |---|---|---|
 | Redox FT | `falbatech-redox_ft-zmk-vial.zip` | split, solo left, solo right |
+| Redox Classic FT | `falbatech-redox_classic_ft-zmk-vial.zip` | split, 7 RGB LEDs per half, no OLED |
 | Sofle FT | `falbatech-sofle_ft-zmk-vial.zip` | with / without encoders, encoders editable in Vial |
 | ErgoDash FT A / B | `falbatech-ergodash_ft-zmk-vial.zip` | A (68 keys) and B (70 keys), split and solo |
 | Atreus42 FT | `falbatech-atreus42_ft-zmk-vial.zip` | one piece |
@@ -50,6 +51,7 @@ Each manual shows **every layer of the factory layout** as a diagram, how to rea
 |---|---|---|
 | Redox FT | [Manual](docs/manuals/RedoxFT_ZMK_Vial_Manual_EN.pdf) | [Instrukcja](docs/manuals/RedoxFT_ZMK_Vial_Instrukcja_PL.pdf) |
 | Redox FT solo (left / right) | [Manual](docs/manuals/RedoxFT_Solo_ZMK_Vial_Manual_EN.pdf) | [Instrukcja](docs/manuals/RedoxFT_Solo_ZMK_Vial_Instrukcja_PL.pdf) |
+| Redox Classic FT | [Manual](docs/manuals/RedoxClassicFT_ZMK_Vial_Manual_EN.pdf) | [Instrukcja](docs/manuals/RedoxClassicFT_ZMK_Vial_Instrukcja_PL.pdf) |
 | Sofle FT | [Manual](docs/manuals/SofleFT_ZMK_Vial_Manual_EN.pdf) | [Instrukcja](docs/manuals/SofleFT_ZMK_Vial_Instrukcja_PL.pdf) |
 | ErgoDash FT A | [Manual](docs/manuals/ErgoDashFT_A_ZMK_Vial_Manual_EN.pdf) | [Instrukcja](docs/manuals/ErgoDashFT_A_ZMK_Vial_Instrukcja_PL.pdf) |
 | ErgoDash FT B | [Manual](docs/manuals/ErgoDashFT_B_ZMK_Vial_Manual_EN.pdf) | [Instrukcja](docs/manuals/ErgoDashFT_B_ZMK_Vial_Instrukcja_PL.pdf) |
@@ -175,7 +177,7 @@ Build as usual. In Vial: **Start Vial**, pick the keyboard.
   wired split UART...), add `&uicr { nfct-pins-as-gpios; };` to the shield.
 - Wired split over TRRS works with ZMK's wired split transport, which needs **two** data wires (full-duplex UART).
 
-The `keyboards/` folder holds the data for FalbaTech keyboards (Redox FT, Sofle FT, ErgoDash FT, Atreus42 FT,
+The `keyboards/` folder holds the data for FalbaTech keyboards (Redox FT, Redox Classic FT, Sofle FT, ErgoDash FT, Atreus42 FT,
 Atreus62 FT, Corne FT, Corne mini FT, Lets Split FT, Minidox FT, Zyra FT) as examples.
 
 ## Support
