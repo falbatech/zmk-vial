@@ -21,7 +21,7 @@ way as a QMK + Vial keyboard. No firmware rebuild for keymap changes.
 Everything is stored in the keyboard (Zephyr settings) and works over Bluetooth afterwards. Editing in Vial needs a
 USB data cable to the central (left) half. ZMK Studio keeps working alongside.
 
-Tested on nice!nano v2: Corne (Bluetooth split and wired TRRS split), Redox, Redox Classic, Sofle with encoders, plus a bare nice!nano.
+Tested on nice!nano v2: Corne (Bluetooth split and wired TRRS split), Redox, Redox Classic, Sofle with encoders, Minidox with ZMote, plus a bare nice!nano.
 
 ## Ready-to-flash firmware (no compiling)
 
@@ -41,6 +41,7 @@ variants, settings reset, manuals). Flash: double-tap RESET, a **NICENANO** driv
 | Corne mini FT | `falbatech-corne_mini_ft-zmk-vial.zip` | |
 | Lets Split FT | `falbatech-lets_split_ft-zmk-vial.zip` | |
 | Minidox FT | `falbatech-minidox_ft-zmk-vial.zip` | |
+| Minidox FT + ZMote | `falbatech-minidox_ft_zmote-zmk-vial.zip` | set with ZMote (USB dongle with a round screen), Vial over the cable to ZMote |
 | Zyra FT | `falbatech-zyra_ft-zmk-vial.zip` | home row mods, mouse keys (shown as ZMK in Vial) |
 
 ### Manuals (PDF, English and Polish)
@@ -63,6 +64,7 @@ Each manual shows **every layer of the factory layout** as a diagram, how to rea
 | Corne mini FT | [Manual](docs/manuals/CorneMiniFT_ZMK_Vial_Manual_EN.pdf) | [Instrukcja](docs/manuals/CorneMiniFT_ZMK_Vial_Instrukcja_PL.pdf) |
 | Lets Split FT | [Manual](docs/manuals/LetsSplitFT_ZMK_Vial_Manual_EN.pdf) | [Instrukcja](docs/manuals/LetsSplitFT_ZMK_Vial_Instrukcja_PL.pdf) |
 | Minidox FT | [Manual](docs/manuals/MinidoxFT_ZMK_Vial_Manual_EN.pdf) | [Instrukcja](docs/manuals/MinidoxFT_ZMK_Vial_Instrukcja_PL.pdf) |
+| Minidox FT + ZMote | [Manual](docs/manuals/MinidoxFT_ZMote_ZMK_Vial_Manual_EN.pdf) | [Instrukcja](docs/manuals/MinidoxFT_ZMote_ZMK_Vial_Instrukcja_PL.pdf) |
 | Zyra FT | [Manual](docs/manuals/ZyraFT_ZMK_Vial_Manual_EN.pdf) | [Instrukcja](docs/manuals/ZyraFT_ZMK_Vial_Instrukcja_PL.pdf) |
 
 ## How it works
