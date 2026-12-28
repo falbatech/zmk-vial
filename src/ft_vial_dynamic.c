@@ -34,6 +34,9 @@
 #if IS_ENABLED(CONFIG_ZMK_BACKLIGHT)
 #include <zmk/backlight.h>
 #endif
+#if IS_ENABLED(CONFIG_ZMK_POINTING)
+#include <zephyr/input/input.h>
+#endif
 
 #include "ft_vial_dynamic.h"
 #include "ft_vial_keycodes.h"
@@ -199,6 +202,9 @@ static const uint16_t ascii_kc[95] = {
 
 #define TAP_MS 10
 #define WAIT_MS 10
+#define AXIS_TAP_MS 120 /* about one wheel step at ZMK's default scroll speed */
+
+static uint32_t tap_ms(uint16_t kc) { return ft_vial_is_mouse_axis(kc) ? AXIS_TAP_MS : TAP_MS; }
 
 static int queue_kc(const struct zmk_behavior_binding_event *ev, uint16_t kc, bool press, uint32_t wait) {
     struct zmk_behavior_binding b;
@@ -229,7 +235,7 @@ static void play_macro(uint8_t id, uint32_t position) {
             if (action == 1 || action == 2 || action == 3) { /* tap / down / up, 1-byte keycode */
                 uint8_t kc = macros[off++];
                 if (action != 3) {
-                    queue_kc(&ev, kc, true, action == 1 ? TAP_MS : WAIT_MS);
+                    queue_kc(&ev, kc, true, action == 1 ? tap_ms(kc) : WAIT_MS);
                 }
                 if (action != 2) {
                     queue_kc(&ev, kc, false, WAIT_MS);
@@ -250,7 +256,7 @@ static void play_macro(uint8_t id, uint32_t position) {
                     kc = (kc & 0xFF) << 8; /* vial-qmk decode_keycode */
                 }
                 if (action != 7) {
-                    queue_kc(&ev, kc, true, action == 5 ? TAP_MS : WAIT_MS);
+                    queue_kc(&ev, kc, true, action == 5 ? tap_ms(kc) : WAIT_MS);
                 }
                 if (action != 6) {
                     queue_kc(&ev, kc, false, WAIT_MS);
@@ -486,6 +492,24 @@ static int enc_accept_data(struct zmk_behavior_binding *binding, struct zmk_beha
     return 0;
 }
 
+#if IS_ENABLED(CONFIG_ZMK_POINTING)
+#define ENC_MOVE_PX 10
+/* An encoder step is too short for &mmv / &msc: send one wheel step (or a few pixels) directly */
+static void enc_mouse(uint16_t kc, int steps) {
+    bool wheel = kc >= QK_MOUSE_WHEEL_UP;
+    int dir = kc - (wheel ? QK_MOUSE_WHEEL_UP : QK_MOUSE_UP); /* up, down, left, right */
+    bool horizontal = dir >= 2;
+    /* wheel: up and right are positive; pointer: down and right are positive */
+    bool positive = horizontal ? dir == 3 : (dir == 0) == wheel;
+    uint16_t code = wheel ? (horizontal ? INPUT_REL_HWHEEL : INPUT_REL_WHEEL) : (horizontal ? INPUT_REL_X : INPUT_REL_Y);
+    const struct device *dev = zmk_behavior_get_binding(wheel ? FTV_B_MOUSE_SCROLL : FTV_B_MOUSE_MOVE);
+    int value = steps * (wheel ? 1 : ENC_MOVE_PX);
+    if (dev) {
+        input_report_rel(dev, code, positive ? value : -value, true, K_NO_WAIT);
+    }
+}
+#endif
+
 static int enc_process(struct zmk_behavior_binding *binding, struct zmk_behavior_binding_event event,
                        enum behavior_sensor_binding_process_mode mode) {
     int idx = ZMK_SENSOR_POSITION_FROM_VIRTUAL_KEY_POSITION(event.position);
@@ -502,6 +526,12 @@ static int enc_process(struct zmk_behavior_binding *binding, struct zmk_behavior
     if (kc == QK_NO || !ft_vial_qmk_to_binding(kc, &b)) {
         return ZMK_BEHAVIOR_OPAQUE;
     }
+#if IS_ENABLED(CONFIG_ZMK_POINTING)
+    if (ft_vial_is_mouse_axis(kc)) {
+        enc_mouse(kc, abs(triggers));
+        return ZMK_BEHAVIOR_OPAQUE;
+    }
+#endif
 #if IS_ENABLED(CONFIG_ZMK_SPLIT)
     event.source = ZMK_POSITION_STATE_CHANGE_SOURCE_LOCAL;
 #endif

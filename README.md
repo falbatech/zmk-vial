@@ -9,6 +9,7 @@ way as a QMK + Vial keyboard. No firmware rebuild for keymap changes.
 | Vial tab | Works | Notes |
 |---|---|---|
 | Keymap | yes | all layers, basic keys, modifiers, MO / TG / TO / LT / MT / OSL / OSM, media, RGB, backlight, bootloader |
+| Mouse keys | yes | movement, buttons 1-5, wheel; also on encoders (needs `CONFIG_ZMK_POINTING=y`, see Setup) |
 | Macros | yes | 16 macros, 1024 bytes (text, tap / down / up, delays) |
 | Tap Dance | yes | 8 entries: tap, hold, double tap, tap + hold, own tapping term |
 | Combos | yes | 8 entries, matched by keycode like QMK (50 ms window) |
@@ -42,13 +43,16 @@ variants, settings reset, manuals). Flash: double-tap RESET, a **NICENANO** driv
 | Lets Split FT | `falbatech-lets_split_ft-zmk-vial.zip` | |
 | Minidox FT | `falbatech-minidox_ft-zmk-vial.zip` | |
 | Minidox FT + ZMote | `falbatech-minidox_ft_zmote-zmk-vial.zip` | set with ZMote (USB dongle with a round screen), Vial over the cable to ZMote |
-| Zyra FT | `falbatech-zyra_ft-zmk-vial.zip` | home row mods, mouse keys (shown as ZMK in Vial) |
+| Zyra FT | `falbatech-zyra_ft-zmk-vial.zip` | home row mods, mouse keys |
+
+**Updating from a version before 28 December 2026?** Mouse keys were added. On a split keyboard only the left half (with
+ZMote: only ZMote) needs the new file. Then remove the keyboard from the Bluetooth list on your device and pair it again.
 
 ### ZMK source: build your own firmware
 
 A complete ZMK config for every keyboard (`.keymap`, `.conf`, shield, GitHub workflow), the same source as the ready
 firmware. Unzip, upload to your own GitHub repository, and GitHub Actions builds the `.uf2` files. Use it for things the
-apps cannot do, for example mouse keys. The steps are in the README inside each zip (English and Polish).
+apps cannot do. The steps are in the README inside each zip (English and Polish).
 
 | Keyboard | ZMK source |
 |---|---|
@@ -147,6 +151,8 @@ CONFIG_USB_HID_DEVICE_COUNT=2
 CONFIG_HID_INTERRUPT_EP_MPS=32
 CONFIG_USB_DEVICE_SN="vial:f64c2b3c"
 CONFIG_ZMK_BEHAVIORS_QUEUE_SIZE=512
+# mouse keys (changes the HID report: pair Bluetooth again after turning it on or off)
+CONFIG_ZMK_POINTING=y
 # optional: no Vial unlock (macros can then be edited without holding the unlock keys)
 # CONFIG_FT_VIAL_INSECURE=y
 ```

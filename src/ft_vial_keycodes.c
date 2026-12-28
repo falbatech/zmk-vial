@@ -11,6 +11,7 @@
 #include <dt-bindings/zmk/backlight.h>
 #include <dt-bindings/zmk/modifiers.h>
 #include <dt-bindings/zmk/hid_usage_pages.h>
+#include <dt-bindings/zmk/pointing.h>
 
 #include "ft_vial_keycodes.h"
 #include "ft_vial_dynamic.h"
@@ -35,6 +36,7 @@
 #define B_REP "key_repeat"
 #define B_GESC "grave_escape"
 #define B_BL "bcklight"
+#define B_MKP "mouse_key_press"
 
 /* QMK quantum keycodes handled here */
 #define QK_BOOTLOADER 0x7C00
@@ -60,6 +62,10 @@ static const uint16_t consumer_map[] = {
     /* 0xB8 */ 0x226, 0x227, 0x22A, 0xB3, 0xB4, 0x6F, 0x70,
 };
 #define CONSUMER_FIRST 0xA8
+
+/* QMK order up, down, left, right -> &mmv / &msc parameter (ZMK default speeds) */
+static const uint32_t move_params[] = {MOVE_UP, MOVE_DOWN, MOVE_LEFT, MOVE_RIGHT};
+static const uint32_t scroll_params[] = {SCRL_UP, SCRL_DOWN, SCRL_LEFT, SCRL_RIGHT};
 
 static bool is(const struct zmk_behavior_binding *b, const char *name) {
     return b->behavior_dev && strcmp(b->behavior_dev, name) == 0;
@@ -243,6 +249,24 @@ uint16_t ft_vial_binding_to_qmk(const struct zmk_behavior_binding *b) {
         }
         return OTHER;
     }
+    if (is(b, B_MKP)) {
+        for (int i = 0; i <= QK_MOUSE_BTN5 - QK_MOUSE_BTN1; i++) {
+            if (b->param1 == BIT(i)) {
+                return QK_MOUSE_BTN1 + i;
+            }
+        }
+        return OTHER; /* several buttons at once */
+    }
+    if (is(b, FTV_B_MOUSE_MOVE) || is(b, FTV_B_MOUSE_SCROLL)) {
+        bool move = is(b, FTV_B_MOUSE_MOVE);
+        const uint32_t *params = move ? move_params : scroll_params;
+        for (int i = 0; i < 4; i++) {
+            if (b->param1 == params[i]) {
+                return (move ? QK_MOUSE_UP : QK_MOUSE_WHEEL_UP) + i;
+            }
+        }
+        return OTHER; /* own speed or diagonal from the .keymap file */
+    }
     if (is(b, B_BOOT)) {
         return QK_BOOTLOADER;
     }
@@ -288,6 +312,16 @@ bool ft_vial_qmk_to_binding(uint16_t kc, struct zmk_behavior_binding *out) {
     }
     if (kc == QK_TRNS) {
         return make(out, B_TRANS, 0, 0);
+    }
+    /* mouse keys: false (binding kept) when built without CONFIG_ZMK_POINTING */
+    if (kc >= QK_MOUSE_UP && kc < QK_MOUSE_BTN1) {
+        return make(out, FTV_B_MOUSE_MOVE, move_params[kc - QK_MOUSE_UP], 0);
+    }
+    if (kc >= QK_MOUSE_BTN1 && kc <= QK_MOUSE_BTN5) {
+        return make(out, B_MKP, BIT(kc - QK_MOUSE_BTN1), 0);
+    }
+    if (kc >= QK_MOUSE_WHEEL_UP && kc <= QK_MOUSE_WHEEL_RIGHT) {
+        return make(out, FTV_B_MOUSE_SCROLL, scroll_params[kc - QK_MOUSE_WHEEL_UP], 0);
     }
     if (kc <= 0xFF) {
         uint32_t u = basic_to_usage(kc);

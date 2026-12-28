@@ -20,6 +20,20 @@
 #define QK_ONE_SHOT_MOD 0x52A0
 #define QK_KB 0x7E00
 
+/* QMK mouse keys: move up/down/left/right, buttons 1-8 (ZMK has 5), wheel up/down/left/right */
+#define QK_MOUSE_UP 0xCD
+#define QK_MOUSE_BTN1 0xD1
+#define QK_MOUSE_BTN5 0xD5
+#define QK_MOUSE_WHEEL_UP 0xD9
+#define QK_MOUSE_WHEEL_RIGHT 0xDC
+#define FTV_B_MOUSE_MOVE "mouse_move"
+#define FTV_B_MOUSE_SCROLL "mouse_scroll"
+
+/* Mouse movement or wheel: works for as long as it is held, a very short tap does nothing */
+static inline bool ft_vial_is_mouse_axis(uint16_t kc) {
+    return (kc >= QK_MOUSE_UP && kc < QK_MOUSE_BTN1) || (kc >= QK_MOUSE_WHEEL_UP && kc <= QK_MOUSE_WHEEL_RIGHT);
+}
+
 /* Custom keycodes (QK_KB + n), listed in the same order as "customKeycodes" in vial.json */
 enum ft_vial_custom {
     FTV_BT_SEL_0 = 0, /* .. FTV_BT_SEL_0 + 4 */
