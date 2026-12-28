@@ -44,6 +44,27 @@ variants, settings reset, manuals). Flash: double-tap RESET, a **NICENANO** driv
 | Minidox FT + ZMote | `falbatech-minidox_ft_zmote-zmk-vial.zip` | set with ZMote (USB dongle with a round screen), Vial over the cable to ZMote |
 | Zyra FT | `falbatech-zyra_ft-zmk-vial.zip` | home row mods, mouse keys (shown as ZMK in Vial) |
 
+### ZMK source: build your own firmware
+
+A complete ZMK config for every keyboard (`.keymap`, `.conf`, shield, GitHub workflow), the same source as the ready
+firmware. Unzip, upload to your own GitHub repository, and GitHub Actions builds the `.uf2` files. Use it for things the
+apps cannot do, for example mouse keys. The steps are in the README inside each zip (English and Polish).
+
+| Keyboard | ZMK source |
+|---|---|
+| Redox FT | [falbatech-redox_ft-zmk-config.zip](https://github.com/falbatech/zmk-vial/releases/latest/download/falbatech-redox_ft-zmk-config.zip) |
+| Redox Classic FT | [falbatech-redox_classic_ft-zmk-config.zip](https://github.com/falbatech/zmk-vial/releases/latest/download/falbatech-redox_classic_ft-zmk-config.zip) |
+| Sofle FT | [falbatech-sofle_ft-zmk-config.zip](https://github.com/falbatech/zmk-vial/releases/latest/download/falbatech-sofle_ft-zmk-config.zip) |
+| ErgoDash FT A / B | [falbatech-ergodash_ft-zmk-config.zip](https://github.com/falbatech/zmk-vial/releases/latest/download/falbatech-ergodash_ft-zmk-config.zip) |
+| Atreus42 FT | [falbatech-atreus42_ft-zmk-config.zip](https://github.com/falbatech/zmk-vial/releases/latest/download/falbatech-atreus42_ft-zmk-config.zip) |
+| Atreus62 FT | [falbatech-atreus62_ft-zmk-config.zip](https://github.com/falbatech/zmk-vial/releases/latest/download/falbatech-atreus62_ft-zmk-config.zip) |
+| Corne FT | [falbatech-corne_ft-zmk-config.zip](https://github.com/falbatech/zmk-vial/releases/latest/download/falbatech-corne_ft-zmk-config.zip) |
+| Corne mini FT | [falbatech-corne_mini_ft-zmk-config.zip](https://github.com/falbatech/zmk-vial/releases/latest/download/falbatech-corne_mini_ft-zmk-config.zip) |
+| Lets Split FT | [falbatech-lets_split_ft-zmk-config.zip](https://github.com/falbatech/zmk-vial/releases/latest/download/falbatech-lets_split_ft-zmk-config.zip) |
+| Minidox FT | [falbatech-minidox_ft-zmk-config.zip](https://github.com/falbatech/zmk-vial/releases/latest/download/falbatech-minidox_ft-zmk-config.zip) |
+| Minidox FT + ZMote | [falbatech-minidox_ft_zmote-zmk-config.zip](https://github.com/falbatech/zmk-vial/releases/latest/download/falbatech-minidox_ft_zmote-zmk-config.zip) |
+| Zyra FT | [falbatech-zyra_ft-zmk-config.zip](https://github.com/falbatech/zmk-vial/releases/latest/download/falbatech-zyra_ft-zmk-config.zip) |
+
 ### Manuals (PDF, English and Polish)
 
 Each manual shows **every layer of the factory layout** as a diagram, how to reach each layer, and how to use Vial (macros, tap dance, combos), Bluetooth and flashing.
